@@ -1,4 +1,42 @@
-venv
-node_modules
+# Node / JS
+node_modules/
+frontend/node_modules/
+dist/
+build/
+.next/
+.out/
+.cache/
+coverage/
+
+# Python
+venv/
+.venv/
+backend/venv/
+backend/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.pyre/
+
+# Env & local
 .env
-__pycache__
+.env.*
+.vscode/
+.idea/
+.DS_Store
+
+# App-specific (adjust if you have these)
+backend/data/
+backend/models/
+backend/checkpoints/
+# Big data / embeddings
+backend/dataset/
+backend/my_deeplake/
+
+# Next.js build/cache
+frontend/.next/
+dist/
+build/
+
