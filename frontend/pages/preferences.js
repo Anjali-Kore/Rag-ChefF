@@ -39,7 +39,7 @@ export default function Preferences() {
     setNotification(null)
     try {
       const payload = { diet: dietChips, preferredCuisines: cuisineChips }
-      const res = await axios.put('/preferences', payload)
+      const res = await axios.put('https://rag-chef.onrender.com/preferences', payload)
       const prefs = res.data.preferences
       setDietChips(prefs.diet)
       setCuisineChips(prefs.preferredCuisines)
@@ -55,7 +55,7 @@ export default function Preferences() {
     setLoading(true)
     setNotification(null)
     try {
-      const res = await axios.delete('/preferences')
+      const res = await axios.delete('https://rag-chef.onrender.com/preferences')
       const prefs = res.data.preferences
       setDietChips(prefs.diet)
       setCuisineChips(prefs.preferredCuisines)
