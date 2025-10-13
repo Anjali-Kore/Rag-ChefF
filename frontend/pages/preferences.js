@@ -14,7 +14,7 @@ export default function Preferences() {
   const router = useRouter()
 
   useEffect(() => {
-    axios.get('/preferences')
+    axios.get('https://rag-chef.onrender.com/preferences')
       .then(res => {
         setDietChips(res.data.diet || [])
         setCuisineChips(res.data.preferredCuisines || [])
