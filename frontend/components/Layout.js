@@ -24,7 +24,7 @@ export default function Layout({ children, authed, setAuthed }) {
   }
 
   async function logout() {
-    try { await axios.post('/logout') } catch {}
+    try { await axios.post('https://rag-chef.onrender.com/logout') } catch {}
     setAuthed(false)
     router.push('/login')
   }
