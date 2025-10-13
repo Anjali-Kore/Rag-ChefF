@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import axios from 'axios'
 import RecipeCard from '../components/RecipeCard'
-import Loader from '../components/loader'
+import Loader from '../components/Loader'
 
 export default function Home() {
   // -------- Input & chips --------

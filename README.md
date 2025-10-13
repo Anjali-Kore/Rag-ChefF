@@ -41,5 +41,7 @@ It includes placeholders for advanced ML/DL components (image recognition, recom
 ## Notes
 - The backend uses the Python package `google-generativeai` and expects internet access and a valid Gemini API key.
 - If you prefer to use a different LLM or mock responses for offline testing, edit `backend/app/gemini_client.py`.
+- To deploy the Next.js frontend on Vercel, point the project to the repository root. Vercel will read `vercel.json`, install and build the app from `frontend/`, and the `.vercelignore` file keeps the large backend assets out of the upload bundle.
+- Expose your running FastAPI backend with HTTPS and provide its URL as environment variables in Vercel (`NEXT_PUBLIC_API_URL` for the browser and `BACKEND_URL` for the build-time proxy). With `BACKEND_URL` set, frontend requests to `/api/*` will automatically proxy to the backend, so you do not need to deal with CORS manually.
 
 Enjoy — this is a base you can extend with the ML ideas we discussed (image recognition, recommendation, substitution graph, etc).

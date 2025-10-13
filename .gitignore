@@ -23,6 +23,8 @@ __pycache__/
 # Env & local
 .env
 .env.*
+!.env.example
+!frontend/.env.example
 .vscode/
 .idea/
 .DS_Store

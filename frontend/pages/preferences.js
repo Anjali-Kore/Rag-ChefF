@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react'
 import axios from 'axios'
 import { useRouter } from 'next/router'
-import Loader from '../components/loader'
+import Loader from '../components/Loader'
 
 export default function Preferences() {
   const [dietChips, setDietChips] = useState([])

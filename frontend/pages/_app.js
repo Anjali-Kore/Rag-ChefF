@@ -13,7 +13,11 @@ import { ThemeProvider } from 'next-themes'
 if (typeof window !== 'undefined' && !window.__AXIOS_CSRF_INTERCEPTOR__) {
   window.__AXIOS_CSRF_INTERCEPTOR__ = true
 
-  axios.defaults.baseURL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
+  const baseURL =
+    process.env.NEXT_PUBLIC_API_URL ||
+    (process.env.NODE_ENV === 'development' ? 'http://localhost:8000' : '/api')
+
+  axios.defaults.baseURL = baseURL
   axios.defaults.withCredentials = true
 
   axios.interceptors.request.use((config) => {
