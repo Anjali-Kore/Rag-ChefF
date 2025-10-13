@@ -3,24 +3,45 @@ import { useState } from 'react'
 import axios from 'axios'
 import { useRouter } from 'next/router'
 
+function makeApi() {
+  const raw = process.env.NEXT_PUBLIC_API_BASE_URL || ''
+  const baseURL = raw.replace(/\/$/, '') // no trailing slash
+  if (!baseURL) {
+    throw new Error('NEXT_PUBLIC_API_BASE_URL is not set')
+  }
+  return axios.create({
+    baseURL,
+    withCredentials: true, // send/receive cookies cross-site
+    headers: { 'Content-Type': 'application/json' },
+  })
+}
+
 export default function Signup() {
   const [username, setUsername] = useState('')
-  const [email, setEmail]       = useState('')   // new!
+  const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [loading, setLoading]   = useState(false)
+  const [loading, setLoading] = useState(false)
   const router = useRouter()
 
   async function onSubmit(e) {
     e.preventDefault()
     setLoading(true)
     try {
-      // include email in payload
-      await axios.post('/signup', { username, email, password })
-      // verify session by calling protected endpoint
-      await axios.get('/recipes/my')
+      const api = makeApi()
+
+      // Create account; backend should set auth cookie
+      await api.post('/api/signup', { username, email, password })
+
+      // Verify session by hitting a protected route
+      await api.get('/api/recipes/my')
+
       router.push('/')
     } catch (err) {
-      alert('Error: ' + (err.response?.data?.detail || err.message))
+      const msg =
+        err.response?.data?.detail ||
+        err.response?.data?.message ||
+        err.message
+      alert('Error: ' + msg)
     } finally {
       setLoading(false)
     }
@@ -37,6 +58,7 @@ export default function Signup() {
             placeholder="Username"
             className="w-full border rounded px-3 py-2 dark:text-black dark:placeholder:text-gray-600 dark:border-black"
             required
+            autoComplete="username"
           />
           <input
             value={email}
@@ -45,6 +67,7 @@ export default function Signup() {
             placeholder="Email"
             className="w-full border rounded px-3 py-2 dark:text-black dark:placeholder:text-gray-600"
             required
+            autoComplete="email"
           />
           <input
             value={password}
@@ -53,6 +76,7 @@ export default function Signup() {
             placeholder="Password"
             className="w-full border rounded px-3 py-2 dark:placeholder:text-gray-600"
             required
+            autoComplete="new-password"
           />
           <div className="flex justify-end">
             <button
