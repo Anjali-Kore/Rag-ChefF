@@ -8,5 +8,6 @@ pillow
 python-multipart
 pydantic
 requests
+pydantic[email]
 google-generativeai
 python-dotenv
