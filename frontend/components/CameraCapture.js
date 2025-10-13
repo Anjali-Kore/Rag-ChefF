@@ -117,7 +117,7 @@ export default function CameraCapture({ onTags, autoStart = false, compact = tru
       const form = new FormData()
       form.append('file', blob, 'frame.jpg')
 
-      const res = await axios.post('/ingredients/detect/image', form, {
+      const res = await axios.post('https://rag-chef.onrender.com/ingredients/detect/image', form, {
         headers: { 'Content-Type': 'multipart/form-data' },
       })
       const names = (res.data?.detected || []).map(d => d?.name).filter(Boolean)
