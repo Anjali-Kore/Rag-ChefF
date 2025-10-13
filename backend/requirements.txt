@@ -4,6 +4,7 @@ uvicorn[standard]
 sqlmodel
 passlib[bcrypt]
 python-jose   # for JWT
+pillow
 python-multipart
 pydantic
 requests
