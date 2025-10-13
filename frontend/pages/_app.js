@@ -17,7 +17,7 @@ if (typeof window !== 'undefined' && !window.__AXIOS_CSRF_INTERCEPTOR__) {
     process.env.NEXT_PUBLIC_API_URL ||
     (process.env.NODE_ENV === 'development' ? 'http://localhost:8000' : '/api')
 
-  axios.defaults.baseURL = baseURL
+  axios.defaults.baseURL = "https://rag-chef.onrender.com"
   axios.defaults.withCredentials = true
 
   axios.interceptors.request.use((config) => {
