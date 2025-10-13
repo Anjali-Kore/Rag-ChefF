@@ -10,4 +10,7 @@ pydantic
 requests
 pydantic[email]
 google-generativeai
+langchain_nvidia_ai_endpoints
+spacy
+langchain_community
 python-dotenv
