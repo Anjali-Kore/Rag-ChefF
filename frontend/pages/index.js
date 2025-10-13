@@ -168,7 +168,7 @@ export default function Home() {
     }
     setLoading(true)
     try {
-      const res = await axios.post('/recipes/suggest', { ingredients: chips, preferences: {} })
+      const res = await axios.post('https://rag-chef.onrender.com/recipes/suggest', { ingredients: chips, preferences: {} })
       const now = Date.now()
       const tagged = (res.data.candidates || []).map((c, i) => ({ ...c, _localId: `cand-${now}-${i}` }))
       setCandidates(tagged)
@@ -185,7 +185,7 @@ export default function Home() {
   async function saveCandidate(recipe) {
     setLoading(true)
     try {
-      const res = await axios.post('/recipes/save', {
+      const res = await axios.post('https://rag-chef.onrender.com/recipes/save', {
         title: recipe.title,
         ingredients: recipe.ingredients,
         instructions: recipe.instructions,
@@ -208,7 +208,7 @@ export default function Home() {
   // ------------------------------------------------------------
   async function fetchRecommendationSummaries() {
     try {
-      const res = await axios.get('/recommendations', { params: { summary: true, limit: 6 } })
+      const res = await axios.get('https://rag-chef.onrender.com/recommendations', { params: { summary: true, limit: 6 } })
       setRecSummaries(res.data.recommendations || [])
       setExpandedId(null)
     } catch {
@@ -219,7 +219,7 @@ export default function Home() {
   async function loadDetails(id) {
     setDetailsLoading(id)
     try {
-      const res = await axios.get(`/recipes/${id}`)
+      const res = await axios.get(`https://rag-chef.onrender.com/recipes/${id}`)
       setDetails(prev => ({ ...prev, [id]: res.data }))
     } catch {
       notify('error', 'Could not load recipe details.')
@@ -242,7 +242,7 @@ export default function Home() {
     const form = new FormData()
     form.append('file', uploadFile)
     try {
-      const res = await axios.post('/ingredients/detect/image', form, {
+      const res = await axios.post('https://rag-chef.onrender.com/ingredients/detect/image', form, {
         headers: { 'Content-Type': 'multipart/form-data' }
       })
       const detected = (res.data.detected || [])
@@ -271,7 +271,7 @@ export default function Home() {
     const form = new FormData()
     form.append('file', blob, 'frame.jpg')
     try {
-      const res = await axios.post('/ingredients/detect/camera', form, {
+      const res = await axios.post('https://rag-chef.onrender.com/ingredients/detect/camera', form, {
         headers: { 'Content-Type': 'multipart/form-data' }
       })
       const detected = (res.data.detected || [])
