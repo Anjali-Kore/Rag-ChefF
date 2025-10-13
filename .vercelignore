@@ -1,0 +1,7 @@
+# Exclude backend assets and large model files from Vercel deployments
+backend/
+*.pt
+*.pth
+*.ipynb
+chroma_store/
+docker-compose.yml
